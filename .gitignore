@@ -2,3 +2,7 @@ solver
 __pycache__/
 *.csv.tmp
 puzzles.csv
+
+/resub
+/resub_results/values/
+/resub_results/submission.csv
