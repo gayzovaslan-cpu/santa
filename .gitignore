@@ -1,0 +1,4 @@
+solver
+__pycache__/
+*.csv.tmp
+puzzles.csv
