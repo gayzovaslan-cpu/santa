@@ -1,0 +1,176 @@
+{
+  "examples": 3979,
+  "abstractions": [
+    "fn_0(#0) := (square (square #0))",
+    "fn_1(#0) := (square (fn_0 #0))",
+    "fn_2(#0) := (mul2 (mul2 #0))",
+    "fn_3(#0) := (square (mul2 #0))",
+    "fn_4(#0) := (a1 (mul2 #0))",
+    "fn_5(#0) := (fn_0 (mul2 #0))",
+    "fn_6(#0) := (fn_1 (mul2 #0))",
+    "fn_7(#0) := (fn_0 (fn_2 #0))",
+    "fn_8(#0) := (fn_0 (fn_0 #0))",
+    "fn_9(#0) := (fn_4 (a1 #0))",
+    "fn_10(#0) := (a1 (square #0))",
+    "fn_11(#0) := (a10 (square #0))",
+    "fn_12(#0) := (a11 (square #0))",
+    "fn_13(#0) := (a12 (square #0))",
+    "fn_14(#0) := (a13 (square #0))",
+    "fn_15(#0) := (a14 (square #0))",
+    "fn_16(#0) := (a15 (square #0))",
+    "fn_17(#0) := (a10 (mul2 #0))",
+    "fn_18(#0) := (a16 (square #0))",
+    "fn_19(#0) := (a11 (mul2 #0))",
+    "fn_20(#0) := (a17 (square #0))",
+    "fn_21(#0) := (a12 (mul2 #0))",
+    "fn_22(#0) := (a18 (square #0))",
+    "fn_23(#0) := (a14 (mul2 #0))",
+    "fn_24(#0) := (a19 (square #0))",
+    "fn_25(#0) := (a15 (mul2 #0))",
+    "fn_26(#0) := (a2 (square #0))",
+    "fn_27(#0) := (a16 (mul2 #0))",
+    "fn_28(#0) := (a20 (square #0))",
+    "fn_29(#0) := (a18 (mul2 #0))",
+    "fn_30(#0) := (a21 (square #0))",
+    "fn_31(#0) := (a19 (mul2 #0))"
+  ],
+  "patterns": [
+    [
+      "square",
+      "square"
+    ],
+    [
+      "square",
+      "square",
+      "square"
+    ],
+    [
+      "mul2",
+      "mul2"
+    ],
+    [
+      "square",
+      "mul2"
+    ],
+    [
+      "a1",
+      "mul2"
+    ],
+    [
+      "square",
+      "square",
+      "mul2"
+    ],
+    [
+      "square",
+      "square",
+      "square",
+      "mul2"
+    ],
+    [
+      "square",
+      "square",
+      "mul2",
+      "mul2"
+    ],
+    [
+      "square",
+      "square",
+      "square",
+      "square"
+    ],
+    [
+      "a1",
+      "mul2",
+      "a1"
+    ],
+    [
+      "a1",
+      "square"
+    ],
+    [
+      "a10",
+      "square"
+    ],
+    [
+      "a11",
+      "square"
+    ],
+    [
+      "a12",
+      "square"
+    ],
+    [
+      "a13",
+      "square"
+    ],
+    [
+      "a14",
+      "square"
+    ],
+    [
+      "a15",
+      "square"
+    ],
+    [
+      "a10",
+      "mul2"
+    ],
+    [
+      "a16",
+      "square"
+    ],
+    [
+      "a11",
+      "mul2"
+    ],
+    [
+      "a17",
+      "square"
+    ],
+    [
+      "a12",
+      "mul2"
+    ],
+    [
+      "a18",
+      "square"
+    ],
+    [
+      "a14",
+      "mul2"
+    ],
+    [
+      "a19",
+      "square"
+    ],
+    [
+      "a15",
+      "mul2"
+    ],
+    [
+      "a2",
+      "square"
+    ],
+    [
+      "a16",
+      "mul2"
+    ],
+    [
+      "a20",
+      "square"
+    ],
+    [
+      "a18",
+      "mul2"
+    ],
+    [
+      "a21",
+      "square"
+    ],
+    [
+      "a19",
+      "mul2"
+    ]
+  ]
+}
