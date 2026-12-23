@@ -1,0 +1,44 @@
+name: Santa Resubstitution
+on:
+  workflow_dispatch:
+    inputs:
+      extra:
+        description: "Число дополнительных ветвей для длинных цепочек"
+        type: choice
+        options: ["0", "2", "5", "10"]
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare and test
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ant-andy-z/Kaggle_Santa_2026/main/data/puzzles.csv -o puzzles.csv
+          echo "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428  puzzles.csv" | sha256sum --check
+          python -m pip install -r requirements.txt
+          g++ -std=c++17 -O3 -Wall resub.cpp -o resub
+          python -m unittest
+      - name: Search and replay
+        env:
+          EXTRA: ${{ inputs.extra }}
+        run: |
+          python resub.py puzzles.csv --out results --dump --extra "$EXTRA"
+          python resub_values.py --report results/cones.csv --compare results/values
+          python santa.py puzzles.csv --verify --output results/submission.csv
+          cp public_mix/{LICENSE-APACHE-2.0.txt,credits.json,sources.csv,README.md} results/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: santa-resub
+          path: results/
+          retention-days: 7
