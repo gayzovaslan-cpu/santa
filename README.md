@@ -1,8 +1,8 @@
 # Santa 2026 — The Elf Calculator
 
 Для [отправки на Kaggle](https://www.kaggle.com/competitions/santa-2026/submit)
-выберите **submission.csv** из корня проекта. Локальная сумма по 1 000 программам
-составляет 186 712 инструкций. Оценка на сервере Kaggle пока не получена.
+лучшее собственное решение находится в **pair_result.csv**. Локальная сумма по 1 000 программам
+составляет 186 434 инструкции. Исходный submission.csv сохранён. Оценка на сервере Kaggle пока не получена.
 
 ## Проверка
 
@@ -157,3 +157,30 @@ python explore.py puzzles.csv explore --steps 128 --out /tmp/explore-result
 Выходные файлы каждого запуска — submission.csv и report.json.
 Для повторного обучения шаблонов вместо использования готового patterns.json
 установите `pip install stitch-core==0.1.29` и выполните `python learn_shapes.py puzzles.csv`.
+
+## Общее промежуточное число для двух результатов
+
+Например, для (3 + 11) + 7 и (3 + 13) + 7 нужны четыре сложения.
+Если один раз получить 3 + 7, останется прибавить 11 и 13 по отдельности.
+Всего три действия. shared_pair.py ищет такие пары с учётом всех четырёх
+операций, удаляет лишние вычисления и заново распределяет регистры.
+Каждый следующий проход проверяет только улучшенные строки.
+За семь проходов, включая заключительный без изменений, сокращено
+278 действий в 170 задачах собственного решения. Первым проходом снято 219.
+
+```bash
+python -m pip install -r requirements.txt
+python shared_pair.py puzzles.csv submission.csv improved.csv --passes 7
+python santa.py puzzles.csv --verify --output improved.csv
+```
+
+Отдельный эксперимент с [публичными программами](public_v960/README.md)
+дал 123 853 за счёт обновления одной строки. Чтобы повторить поиск на них,
+выполните команды ниже. register_search.py объединяет одинаковые значения
+и перебирает несколько порядков вычислений с ограничением на число
+сохраняемых вариантов. Оба метода эвристические.
+
+```bash
+python shared_pair.py puzzles.csv public_v960/submission.csv pairs.csv
+python register_search.py puzzles.csv pairs.csv reordered.csv --width 4096 --window 50
+```
