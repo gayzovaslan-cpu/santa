@@ -1,0 +1,18 @@
+{
+  "rounds": 512,
+  "chains": 4,
+  "seed": 12026,
+  "stats": {
+    "lns": 208000,
+    "cross": 208000,
+    "mutate": 1632000,
+    "lns_changed": 16843,
+    "cross_changed": 140899,
+    "mutate_changed": 565779,
+    "uphill": 39150,
+    "candidates": 1,
+    "multiple_parents": 994
+  },
+  "gains": {},
+  "score": 123796
+}
